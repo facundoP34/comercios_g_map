@@ -1,5 +1,0 @@
-clave api
-AIzaSyAEAU2FxbTQ8rOO1HMEFIYzpk7xnwJMZ5I
-
-importante para profundizar datos por cada comercio
-"place_id" : "ChIJKzev6umYMpQR1IUFLsvGAog",
