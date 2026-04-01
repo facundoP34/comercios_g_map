@@ -27,7 +27,7 @@ if data.get('status') == 'OK':
     resultados = data.get('results', []) 
 
 
-    # Extracción de datos relevantes
+    # Extracción de datos relevantes (desechando los que no cumplen con el criterio de PyMEs)
     
     
     for place in resultados:
@@ -51,7 +51,7 @@ print(f" AHORRO REALIZADO: De {len(data.get('results', []))} resultados, solo {l
     
     
 
-## Paginación para obtener más resultados
+## Paginación para obtener más resultados por consulta
 
 url_details = "https://maps.googleapis.com/maps/api/place/details/json"
 
@@ -71,7 +71,7 @@ for comercio in lista_comercios:
         info_extra = detalles.get('result', {})
         comercio['telefono'] = info_extra.get('formatted_phone_number', 'No disponible')
     
-    # Un pequeño delay para no saturar la API (buena práctica)
+    # Un pequeño delay para no saturar la API y evitar bloqueos por exceso de solicitudes
     time.sleep(0.1)
 
 df = pd.DataFrame(lista_comercios)
@@ -80,4 +80,4 @@ print(df)
 df.to_excel("censo_supermercados_cba.xlsx", index=False)
 
 
-## retomar Mañana retomamos con la paginación (next_page_token)
+## retomar con la paginación (next_page_token)
